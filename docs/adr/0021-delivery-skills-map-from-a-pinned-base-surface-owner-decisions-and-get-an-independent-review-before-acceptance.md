@@ -63,6 +63,7 @@ Adopt option 2.
 - Proposals arrive at human review with their owner decisions listed and a review report attached. Accepting them stays a human act on the PR.
 - The cycle documents six skills. The site, `casa-init` and the tests change their counts.
 - A host without subagents can still run `casa-review` in a new session. The report then says whether the review was independent.
+- The review is proportional. An ADR, several documents together, or a Spec that changes a public contract get a fresh-context review. A single small Spec may be reviewed in the authoring session, and the report says it was not independent.
 - Adopters with Specs accepted over proposed ADRs see one warning per case, and nothing fails.
 - Whether a Spec describes behavior that is already in the code stays a judgment in the explore checklist. It is not validated.
 

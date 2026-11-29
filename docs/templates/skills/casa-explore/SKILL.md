@@ -7,7 +7,7 @@ description: Maps CASA context before touching code — the AGENTS.md router, ma
 
 Step 4 of the delivery cycle — §9 of [STANDARD](https://github.com/atplus-digital/casa-standard/blob/main/STANDARD.md) (pinned to the installed toolchain snapshot). Goal: understand **why** before **what**. Do not edit any files during this step.
 
-0. **Pin the base.** Run `git fetch` and compare the checkout with the remote default branch. Map against that branch, and record its commit in the brief. A stale checkout reports shipped work as missing.
+0. **Pin the base.** Run `git fetch` and compare the checkout with the remote default branch. Map against that branch, and record its commit in the brief. If the fetch fails (offline, no remote), map the local checkout and say in the brief that the base is not pinned. A stale checkout reports shipped work as missing.
 1. Read `AGENTS.md` (router): global DoD, gotchas, and the Context map.
 2. Load only the `docs/context/` chapters whose "When to load" trigger matches the task. Chapters hold current state; dated decisions live in ADRs.
 3. Traverse the causal subgraph. Filter `docs/index.json` (or the generated `README.md` files under `docs/adr/` and `docs/specs/`) instead of reading it whole. Pick the relevant ADRs and Specs by title, **and** search document bodies (`git grep`) for the names the task touches: tool, table, route, command, screen. Follow `builds-on` upstream and stop at accepted decisions that already constrain the task. For any `superseded` ADR, read its top `CURRENT TRUTH` (`VERDADE ATUAL`) callout and jump to `superseded-by`. Note any accepted Spec whose behavior is already in the code, and any ADR still `proposed` under an accepted Spec.
