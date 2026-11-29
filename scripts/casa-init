@@ -37,7 +37,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent.parent
 # Must match CONTRACT_VERSION in docs-check (ADR-0010) — test-casa-init guards sync.
-CASA_VERSION = "1.12"
+CASA_VERSION = "1.13"
 TOOLCHAIN = [
     "scripts/docs-check",
     "scripts/docs-reserve",
@@ -57,7 +57,7 @@ HOST_SHIM = ("CLAUDE.md", "docs/templates/CLAUDE.template.md", "@AGENTS.md")
 # Delivery-cycle skills (ADR-0017): tool-owned — casa-* updated on drift; repo skills
 # under other names are never touched. Target directories form a CLOSED set: cross-client
 # convention (.agents/skills) + Claude Code (.claude/skills). New directory = ADR.
-SKILLS = ["casa-explore", "casa-propose", "casa-apply", "casa-verify", "casa-close"]
+SKILLS = ["casa-explore", "casa-propose", "casa-review", "casa-apply", "casa-verify", "casa-close"]
 SKILL_DIRS = [".agents/skills", ".claude/skills"]
 SKILL_MARKER = "\n# CASA · "  # heading present in casa-* skills across every version
 # Retired or renamed casa-* skills in future versions: listed here to clean up adopters.

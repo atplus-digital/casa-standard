@@ -654,6 +654,26 @@ OUT=$(python3 "$CHECK" --root "$R" 2>&1); RC=$?
 ck "SPEC-0013/5: README.md and backlog are not reported as unmapped chapters" \
    '[ "$RC" -eq 0 ] && ! echo "$OUT" | grep -q "not referenced by the router" && echo "$OUT" | grep -q "move to docs/BACKLOG.md"'
 
+# --- SPEC-0014: Spec accepted over a proposed ADR (ADR-0021) ---
+adr_spec_pair() {
+    mkrepo
+    mkdir -p "$R/docs/adr"
+    printf -- '---\nstatus: %s\ndate: 2026-01-01\n---\n# Decision\n' "$2" > "$R/docs/adr/0001-decision.md"
+    spec_doc "$1" "[]" "(none)" "true   # case 1" "not implemented"
+    sed -i.bak 's/^builds-on: \[\]/builds-on: [ADR-0001]/' "$R/docs/specs/0001-x.md" && rm "$R/docs/specs/0001-x.md.bak"
+    python3 "$CHECK" --root "$R" --emit-index >/dev/null 2>&1
+    OUT=$(python3 "$CHECK" --root "$R" 2>&1); RC=$?
+}
+adr_spec_pair accepted proposed
+ck "SPEC-0014/1: accepted Spec over a proposed ADR emits warning, exit 0" \
+   '[ "$RC" -eq 0 ] && echo "$OUT" | grep -q "WARNING.*SPEC-0001: accepted but builds on ADR-0001, still proposed"'
+adr_spec_pair draft proposed
+ck "SPEC-0014/2: draft Spec over a proposed ADR emits no warning" \
+   '[ "$RC" -eq 0 ] && ! echo "$OUT" | grep -q "still proposed"'
+adr_spec_pair accepted accepted
+ck "SPEC-0014/3: accepted Spec over an accepted ADR emits no warning" \
+   '[ "$RC" -eq 0 ] && ! echo "$OUT" | grep -q "still proposed"'
+
 echo
 echo "==== $pass PASS / $fail FAIL ===="
 [ "$fail" -eq 0 ]

@@ -62,7 +62,7 @@ ROUTER_REQUIRED = {"casa-repo-id", "casa-tier", "casa-version", "casa-standard-r
 ROUTER_TIERS = {"T0", "T1"}
 # CASA contract version implemented by THIS toolchain (ADR-0010). Must match CASA_VERSION
 # in casa-init from the same snapshot — test-casa-init enforces synchronization.
-CONTRACT_VERSION = "1.12"
+CONTRACT_VERSION = "1.13"
 # RECOGNIZED context chapters (CLOSED registry — STANDARD §4/§8): declaring the pointer in
 # the router triggers a CONTENT invariant owned here by the validator. Triggered strictly by
 # DECLARATION in the router, never by physical presence on disk; adopters never bring custom
@@ -679,6 +679,11 @@ def run_checks(args, root, index_names=None):
                 warnings.append(f"{d['id']}: builds-on points to the document itself")
             elif ref not in docs:
                 errors.append(f"{d['id']}: builds-on points to non-existent doc '{ref}'")
+            elif (d["layer"] == "specs" and d["status"] in ("accepted", "implemented")
+                  and docs[ref]["layer"] == "adr" and docs[ref]["status"] == "proposed"):
+                # status drift: the contract was accepted over a decision nobody accepted (ADR-0021)
+                warnings.append(f"{d['id']}: {d['status']} but builds on {ref}, still proposed — "
+                                "accept the ADR or move the Spec back to draft (ADR-0021)")
         sb = d["superseded-by"]
         if sb:
             if d["layer"] != "adr":

@@ -1,5 +1,23 @@
 # Changelog
 
+## CASA 1.13 — 2026-11-29
+
+- **O `casa-explore` mapeia sobre base fixada e por conteúdo** (ADR-0021, SPEC-0014): faz fetch e
+  anota o commit do ramo padrão, busca no corpo de ADRs e Specs os nomes que a tarefa toca, para de
+  subir pelo `builds-on` nas restrições aceitas, percorre um checklist de impacto (quem chama, telas
+  usadas por pessoas, exclusão de dados, testes que travam o contrato, infraestrutura), roda o
+  comportamento atual quando é barato e devolve fatos do código com `caminho:linha`, uma medição de
+  base e as perguntas para o dono.
+- **A `casa-propose` lista as decisões do dono e pede revisão independente:** toda escolha de
+  produto ou negócio de que a proposta depende vira pergunta em aberto com recomendação, e a
+  `casa-review` roda em contexto novo antes de pedir o aceite.
+- **Nova skill assistiva `casa-review`:** revisa a proposta contra o código do ramo padrão atual em
+  quatro lentes (fatos, viabilidade, impacto colateral, prontidão), registra achados com evidência
+  e gravidade e dá um parecer que nunca diz "aprovado". Nunca é gate.
+- **Spec aceita sobre ADR proposta é sinalizada:** o `docs-check` avisa quando uma Spec `accepted`
+  ou `implemented` se apoia numa ADR local ainda `proposed`. Avisos, redação e uma skill nova:
+  evolução minor compatível.
+
 ## CASA 1.12 — 2026-11-27
 
 - **O orçamento do router também é medido em bytes** (ADR-0020, SPEC-0013): o `docs-check` avisa

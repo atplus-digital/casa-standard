@@ -7,14 +7,24 @@ description: Maps CASA context before touching code — the AGENTS.md router, ma
 
 Step 4 of the delivery cycle — §9 of [STANDARD](https://github.com/atplus-digital/casa-standard/blob/main/STANDARD.md) (pinned to the installed toolchain snapshot). Goal: understand **why** before **what**. Do not edit any files during this step.
 
+0. **Pin the base.** Run `git fetch` and compare the checkout with the remote default branch. Map against that branch, and record its commit in the brief. If the fetch fails (offline, no remote), map the local checkout and say in the brief that the base is not pinned. A stale checkout reports shipped work as missing.
 1. Read `AGENTS.md` (router): global DoD, gotchas, and the Context map.
 2. Load only the `docs/context/` chapters whose "When to load" trigger matches the task. Chapters hold current state; dated decisions live in ADRs.
-3. Traverse the causal subgraph: in `docs/index.json` (or the generated `README.md` files under `docs/adr/` and `docs/specs/`), pick the relevant ADRs and Specs by title and follow `builds-on` upstream. For any `superseded` ADR, read its top `CURRENT TRUTH` (`VERDADE ATUAL`) callout and jump to `superseded-by`.
-4. Read the code and tests touched by the task.
+3. Traverse the causal subgraph. Filter `docs/index.json` (or the generated `README.md` files under `docs/adr/` and `docs/specs/`) instead of reading it whole. Pick the relevant ADRs and Specs by title, **and** search document bodies (`git grep`) for the names the task touches: tool, table, route, command, screen. Follow `builds-on` upstream and stop at accepted decisions that already constrain the task. For any `superseded` ADR, read its top `CURRENT TRUTH` (`VERDADE ATUAL`) callout and jump to `superseded-by`. Note any accepted Spec whose behavior is already in the code, and any ADR still `proposed` under an accepted Spec.
+4. Read the code and tests touched by the task, then walk the impact checklist:
+   - **callers** of what changes, including other clients of a shared package;
+   - **human-facing screens** that use the same code, not only agents or APIs;
+   - **data deletion and retention** paths that touch the affected records;
+   - **tests that lock the current contract** and would break or need changing;
+   - **infrastructure** the change depends on: extensions, services, credentials, cost.
+
+   When running the current behavior is cheap (a test, a script, a local call), run it. Reading alone misses defects that a run shows.
 5. Return a concise brief:
+   - the base commit you mapped against;
    - active decisions constraining the task (`ADR-NNNN` + one line each);
    - contracted behavior (`SPEC-NNNN`, status, and edge cases touched);
+   - code facts with `path:line`, and a baseline for the observed problem, or "not measured" with the metric that would measure it;
    - §3 trigger assessment: structural decision → ADR; observable contract → Spec; neither → code only;
-   - anything the repo leaves unanswered → ask the human. Never invent requirements.
+   - explicit questions for the owner: every product or business choice the task depends on that the repo leaves unanswered. Never invent requirements.
 
 Unmade business decisions never become ADRs: record them in the issue tracker — or, in a trackerless repo, in `docs/BACKLOG.md` (§5.1).
