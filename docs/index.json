@@ -245,7 +245,7 @@
     "path": "docs/adr/0021-delivery-skills-map-from-a-pinned-base-surface-owner-decisions-and-get-an-independent-review-before-acceptance.md",
     "layer": "adr",
     "title": "Delivery skills map from a pinned base, surface owner decisions, and get an independent review before acceptance",
-    "status": "proposed",
+    "status": "accepted",
     "builds-on": [
       "ADR-0017",
       "ADR-0020"
@@ -560,11 +560,21 @@
     "path": "docs/specs/0014-casa-explore-and-casa-propose-evidence-prompts-casa-review-skill-and-proposed-adr-warning.md",
     "layer": "specs",
     "title": "casa-explore and casa-propose evidence prompts, casa-review skill, and proposed-ADR warning",
-    "status": "draft",
+    "status": "implemented",
     "builds-on": [
       "ADR-0021"
     ],
     "superseded-by": null,
-    "implemented-by": []
+    "implemented-by": [
+      "scripts/docs-check",
+      "scripts/test-docs-check",
+      "scripts/casa-init",
+      "scripts/test-casa-init",
+      "scripts/build-site",
+      "scripts/test-site",
+      "docs/templates/skills/casa-explore/SKILL.md",
+      "docs/templates/skills/casa-propose/SKILL.md",
+      "docs/templates/skills/casa-review/SKILL.md"
+    ]
   }
 ]

@@ -1,8 +1,17 @@
 ---
-status: draft
+status: implemented
 date: 2026-11-29
 builds-on: [ADR-0021]
-implemented-by: []
+implemented-by:
+  - scripts/docs-check
+  - scripts/test-docs-check
+  - scripts/casa-init
+  - scripts/test-casa-init
+  - scripts/build-site
+  - scripts/test-site
+  - docs/templates/skills/casa-explore/SKILL.md
+  - docs/templates/skills/casa-propose/SKILL.md
+  - docs/templates/skills/casa-review/SKILL.md
 ---
 
 # casa-explore and casa-propose evidence prompts, casa-review skill, and proposed-ADR warning
@@ -66,5 +75,9 @@ python3 scripts/docs-check       # exit 0 — this repository under the new warn
 ## Verification
 
 ```text
-(fill in on close)
+2026-11-29 · bash scripts/test-docs-check → 63 PASS / 0 FAIL (cases 1–3: SPEC-0014/1 to SPEC-0014/3), exit 0
+2026-11-29 · scripts/test-casa-init → 80 PASS / 0 FAIL (cases 4–6: SPEC-0014/4 to SPEC-0014/6; SPEC-0010 with six skills), exit 0
+2026-11-29 · scripts/test-site → 19 passed, 0 failed (case 7: SPEC-0014/7; EN/PT parity), exit 0
+2026-11-29 · python3 scripts/docs-check → 34 docs · 0 error(s) · 0 warning(s), exit 0
+Runtime: macOS, Python 3.12, BSD sed behind a GNU-style `sed -i` adapter; the full suite also runs in CI on Linux (docs-check workflow).
 ```

@@ -23,4 +23,4 @@
 | [ADR-0018](0018-site-publico-no-github-pages-compilado-das-fontes-canonicas-sem-segunda-fonte-de-verdade.md) | Site público no GitHub Pages compilado das fontes canônicas sem segunda fonte de verdade | accepted |
 | [ADR-0019](0019-adopt-english-as-canonical-product-language-with-bilingual-toolchain-compatibility-and-bilingual-site.md) | Adopt English as canonical product language with bilingual toolchain compatibility and bilingual site | accepted |
 | [ADR-0020](0020-router-byte-budget-feature-gotchas-in-chapters-and-proposals-that-trim-scope.md) | Router byte budget, feature gotchas in chapters, and proposals that trim scope | accepted |
-| [ADR-0021](0021-delivery-skills-map-from-a-pinned-base-surface-owner-decisions-and-get-an-independent-review-before-acceptance.md) | Delivery skills map from a pinned base, surface owner decisions, and get an independent review before acceptance | proposed |
+| [ADR-0021](0021-delivery-skills-map-from-a-pinned-base-surface-owner-decisions-and-get-an-independent-review-before-acceptance.md) | Delivery skills map from a pinned base, surface owner decisions, and get an independent review before acceptance | accepted |
