@@ -10,7 +10,15 @@
   base e as perguntas para o dono.
 - **A `casa-propose` lista as decisões do dono e pede revisão independente:** toda escolha de
   produto ou negócio de que a proposta depende vira pergunta em aberto com recomendação, e a
-  `casa-review` roda em contexto novo antes de pedir o aceite.
+  `casa-review` roda antes de pedir o aceite: em contexto novo para ADR, vários documentos ou Spec
+  que muda contrato público, e na mesma sessão (marcada como não independente) para uma Spec
+  pequena e isolada.
+- **Escopo, aceite e evidência de runtime nas skills de entrega** (#43): o `casa-explore` aponta o
+  caso da Spec existente ou o documento a propor e reavalia isso quando o escopo cresce; a
+  `casa-propose` mantém caso de borda novo na Spec e liga a promoção para `accepted` à revisão
+  humana daquela versão; a `casa-apply` confere se o texto que implementa é o aceito; a
+  `casa-verify` e a `casa-close` registram o runtime testado e a evidência por plataforma.
+  `evals/skill-handoffs.md` traz uma avaliação pareada de decisões, fora do CI.
 - **Nova skill assistiva `casa-review`:** revisa a proposta contra o código do ramo padrão atual em
   quatro lentes (fatos, viabilidade, impacto colateral, prontidão), registra achados com evidência
   e gravidade e dá um parecer que nunca diz "aprovado". Nunca é gate.

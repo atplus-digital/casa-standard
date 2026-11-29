@@ -10,7 +10,15 @@
   questions.
 - **`casa-propose` lists owner decisions and asks for an independent review:** every product or
   business choice the proposal depends on becomes an open question with a recommendation, and
-  `casa-review` runs in a fresh context before acceptance is requested.
+  `casa-review` runs before acceptance is requested: in a fresh context for an ADR, several documents
+  or a Spec that changes a public contract, and in the same session (marked not independent) for a
+  single small Spec.
+- **Scope, acceptance and runtime evidence in the delivery skills** (#43): `casa-explore` names the
+  existing Spec case or the document to propose and revisits that call when scope grows;
+  `casa-propose` keeps a new edge case in the Spec and ties promotion to `accepted` to the human
+  review of that revision; `casa-apply` checks that the text it implements is the accepted one;
+  `casa-verify` and `casa-close` record the runtime exercised and report evidence per target.
+  `evals/skill-handoffs.md` adds a paired decision eval, run outside CI.
 - **New assistive skill `casa-review`:** reviews a proposal against the code at the current default
   branch through four lenses (facts, feasibility, collateral impact, readiness), reports findings
   with evidence and severity, and gives a verdict that never says "approved". Never a gate.

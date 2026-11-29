@@ -22,9 +22,9 @@ Step 4 of the delivery cycle — §9 of [STANDARD](https://github.com/atplus-dig
 5. Return a concise brief:
    - the base commit you mapped against;
    - active decisions constraining the task (`ADR-NNNN` + one line each);
-   - contracted behavior (`SPEC-NNNN`, status, and edge cases touched);
+   - the existing `SPEC-NNNN`, its status, and the case that covers the requested behavior, if any;
    - code facts with `path:line`, and a baseline for the observed problem, or "not measured" with the metric that would measure it;
-   - §3 trigger assessment: structural decision → ADR; observable contract → Spec; neither → code only;
+   - the §3 decision in one line: identify the ADR to propose for a new structural decision, the Spec to propose or revise for an observable contract change, or why code and tests suffice under the current contract;
    - explicit questions for the owner: every product or business choice the task depends on that the repo leaves unanswered. Never invent requirements.
 
-Unmade business decisions never become ADRs: record them in the issue tracker — or, in a trackerless repo, in `docs/BACKLOG.md` (§5.1).
+Revisit that decision if the scope expands, for example when a UI fix adds a new API operation. Unmade business decisions belong in the issue tracker or, in a trackerless repo, in `docs/BACKLOG.md` (§5.1).
