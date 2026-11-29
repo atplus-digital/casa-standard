@@ -1,5 +1,23 @@
 # Changelog
 
+## CASA 1.13 — 2026-11-29
+
+- **`casa-explore` maps from a pinned base and by content** (ADR-0021, SPEC-0014): it fetches and
+  records the default-branch commit, searches ADR and Spec bodies for the names the task touches,
+  stops climbing `builds-on` at accepted constraints, walks an impact checklist (callers,
+  human-facing screens, data deletion, tests that lock the contract, infrastructure), runs the
+  current behavior when cheap, and returns code facts with `path:line`, a baseline and the owner's
+  questions.
+- **`casa-propose` lists owner decisions and asks for an independent review:** every product or
+  business choice the proposal depends on becomes an open question with a recommendation, and
+  `casa-review` runs in a fresh context before acceptance is requested.
+- **New assistive skill `casa-review`:** reviews a proposal against the code at the current default
+  branch through four lenses (facts, feasibility, collateral impact, readiness), reports findings
+  with evidence and severity, and gives a verdict that never says "approved". Never a gate.
+- **Specs accepted over a proposed ADR are flagged:** `docs-check` warns when an `accepted` or
+  `implemented` Spec builds on a local ADR still `proposed`. Warnings, wording and one new skill:
+  backward-compatible minor bump.
+
 ## CASA 1.12 — 2026-11-27
 
 - **The router budget is also measured in bytes** (ADR-0020, SPEC-0013): `docs-check` warns when

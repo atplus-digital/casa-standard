@@ -583,6 +583,14 @@ ck "SPEC-0011/10 + SPEC-0012/10: casa-init never copies build-site, test-site, o
     [ ! -e "$ADOPTER/site" ]
 '
 
+# ── SPEC-0014/7: six skills in both languages, casa-review translated ──
+ck "SPEC-0014/7: casa-review listed in EN and PT-BR skill catalogs" '
+    grep -q "casa-review" "$OUT1/skills/index.html" &&
+    grep -q "casa-review" "$OUT1/pt/skills/index.html" &&
+    grep -q "CASA · revisar" "$OUT1/pt/skills/index.html" &&
+    grep -q "6 Skills" "$OUT1/index.html"
+'
+
 echo ""
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]

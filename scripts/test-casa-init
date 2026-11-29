@@ -160,7 +160,7 @@ ck "SPEC-0009/18: divergent workflow emits WARNING and is preserved" \
 
 # --- SPEC-0010: delivery-cycle skills (ADR-0017) ---
 SK="$(mktemp -d)/sk"; python3 "$INIT" "$SK" --repo-id sk >/dev/null
-NAMES="casa-explore casa-propose casa-apply casa-verify casa-close"
+NAMES="casa-explore casa-propose casa-review casa-apply casa-verify casa-close"
 all_in() { for n in $NAMES; do [ -f "$1/$n/SKILL.md" ] || return 1; done; }
 
 ck "SPEC-0010/1: skills in .agents/skills"         'all_in "$SK/.agents/skills"'
@@ -183,7 +183,7 @@ ck "SPEC-0010/3: valid portable frontmatter" 'python3 - "$ROOT/docs/templates/sk
 import re, sys
 from pathlib import Path
 dirs = sorted(p for p in Path(sys.argv[1]).iterdir() if p.is_dir())
-assert [d.name for d in dirs] == sorted(["casa-explore", "casa-propose", "casa-apply", "casa-verify", "casa-close"]), dirs
+assert [d.name for d in dirs] == sorted(["casa-explore", "casa-propose", "casa-review", "casa-apply", "casa-verify", "casa-close"]), dirs
 for d in dirs:
     t = (d / "SKILL.md").read_text(encoding="utf-8")
     assert t.startswith("---\n"), d
@@ -305,6 +305,14 @@ ck "SPEC-0013/7: casa-close routes feature gotchas to chapters" \
    'grep -q "Feature-scoped ones" "$SK/.agents/skills/casa-close/SKILL.md" && grep -q "Feature-scoped ones" "$SK/.claude/skills/casa-close/SKILL.md"'
 ck "SPEC-0013/7: casa-propose asks for problem, smallest change and evidence" \
    'grep -q "observed problem" "$SK/.agents/skills/casa-propose/SKILL.md" && grep -q "smallest change" "$SK/.agents/skills/casa-propose/SKILL.md" && grep -q "cites a path you opened" "$SK/.agents/skills/casa-propose/SKILL.md"'
+
+# --- SPEC-0014: explore, propose and review prompts reach adopters (ADR-0021) ---
+ck "SPEC-0014/4: casa-review installed in both skill dirs" \
+   '[ -f "$SK/.agents/skills/casa-review/SKILL.md" ] && [ -f "$SK/.claude/skills/casa-review/SKILL.md" ] && grep -q "never a gate" "$SK/.agents/skills/casa-review/SKILL.md"'
+ck "SPEC-0014/5: casa-explore pins the base, searches by content, and asks for facts, baseline and owner questions" \
+   'f="$SK/.agents/skills/casa-explore/SKILL.md"; grep -q "Pin the base" "$f" && grep -q "search document bodies" "$f" && grep -q "impact checklist" "$f" && grep -q "path:line" "$f" && grep -q "baseline" "$f" && grep -q "questions for the owner" "$f"'
+ck "SPEC-0014/6: casa-propose lists owner decisions and points to casa-review" \
+   'f="$SK/.agents/skills/casa-propose/SKILL.md"; grep -q "Owner decisions" "$f" && grep -q "casa-review" "$f"'
 
 echo
 echo "==== $pass PASS / $fail FAIL ===="

@@ -31,6 +31,7 @@ GITHUB_REPO_URL = "https://github.com/atplus-digital/casa-standard"
 SKILL_CYCLE_ORDER = [
     "casa-explore",
     "casa-propose",
+    "casa-review",
     "casa-apply",
     "casa-verify",
     "casa-close",
@@ -1240,7 +1241,7 @@ def build_home_page(
             (
                 ".agents/skills/casa-*/",
                 "ciclo executável",
-                "As 5 Agent Skills (explore, propose, apply, verify, close) distribuídas pela toolchain em T1, também espelhadas em .claude/skills/.",
+                "As 6 Agent Skills (explore, propose, review, apply, verify, close) distribuídas pela toolchain em T1, também espelhadas em .claude/skills/.",
             ),
             (
                 "scripts/docs-check",
@@ -1278,7 +1279,7 @@ def build_home_page(
             (
                 ".agents/skills/casa-*/",
                 "executable cycle",
-                "The 5 official Agent Skills (explore, propose, apply, verify, close) distributed in T1 and mirrored into .claude/skills/.",
+                "The 6 official Agent Skills (explore, propose, review, apply, verify, close) distributed in T1 and mirrored into .claude/skills/.",
             ),
             (
                 "scripts/docs-check",
@@ -1489,7 +1490,7 @@ python3 scripts/docs-check --emit-index</code>
             <span class="section-num">§9 · Operação assistida</span>
             <h2 class="section-title">Ciclo de vida de uma entrega como Agent Skills</h2>
             <p class="section-sub">
-              Em repositórios T1, o <code>casa-init</code> distribui cinco procedimentos enxutos
+              Em repositórios T1, o <code>casa-init</code> distribui seis procedimentos enxutos
               que conduzem o agente da leitura do subgrafo ao fechamento atômico da Spec.
             </p>
           </div>
@@ -1668,7 +1669,7 @@ python3 scripts/docs-check --emit-index</code>
             <span class="section-num">§9 · Assisted workflow</span>
             <h2 class="section-title">Delivery lifecycle packaged as Agent Skills</h2>
             <p class="section-sub">
-              In T1 repositories, <code>casa-init</code> distributes five lean procedures
+              In T1 repositories, <code>casa-init</code> distributes six lean procedures
               guiding coding agents from causal subgraph discovery to atomic Spec closure.
             </p>
           </div>
@@ -2365,9 +2366,9 @@ def render_locale_tree(
             locale=locale,
             title="Agent Skills (casa-*) — CASA Standard",
             description=(
-                "Catálogo completo das 5 Agent Skills oficiais do CASA Standard: casa-explore, casa-propose, casa-apply, casa-verify e casa-close."
+                "Catálogo completo das 6 Agent Skills oficiais do CASA Standard: casa-explore, casa-propose, casa-review, casa-apply, casa-verify e casa-close."
                 if is_pt
-                else "Complete catalog of the 5 official CASA Standard Agent Skills: casa-explore, casa-propose, casa-apply, casa-verify, and casa-close."
+                else "Complete catalog of the 6 official CASA Standard Agent Skills: casa-explore, casa-propose, casa-review, casa-apply, casa-verify, and casa-close."
             ),
             site_root=site_root_for(1),
             lang_root=lang_root_for(1),

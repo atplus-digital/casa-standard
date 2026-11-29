@@ -764,7 +764,7 @@ a.metric-cell:hover {
 /* Delivery Cycle Stepper */
 .cycle-stepper {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   background: var(--bg-surface);

@@ -3,7 +3,7 @@
 ```yaml
 casa-repo-id: <repo-canonical-name>      # used in cross-repo references (repo:ADR-0001)
 casa-tier: T1                            # T0 (light) | T1 (standard) — STANDARD §3
-casa-version: 1.12                       # adopted CASA contract version (repo promise, ADR-0010)
+casa-version: 1.13                       # adopted CASA contract version (repo promise, ADR-0010)
 casa-standard-ref: <sha>                 # source casa-standard snapshot — stamped by casa-init
 ```
 
