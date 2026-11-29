@@ -1,8 +1,17 @@
 ---
-status: draft
+status: implemented
 date: 2026-11-27
 builds-on: [ADR-0020]
-implemented-by: []
+implemented-by:
+  - scripts/docs-check
+  - scripts/test-docs-check
+  - scripts/casa-init
+  - scripts/test-casa-init
+  - docs/templates/spec.template.md
+  - docs/templates/adr.template.md
+  - docs/templates/AGENTS.template.md
+  - docs/templates/skills/casa-close/SKILL.md
+  - docs/templates/skills/casa-propose/SKILL.md
 ---
 
 # docs-check flags an oversized router and unmapped chapters; templates and skills prompt for scope and evidence
@@ -64,5 +73,9 @@ python3 scripts/docs-check       # exit 0 — this repository under its own new 
 ## Verification
 
 ```text
-(fill in on close)
+2026-11-29 · bash scripts/test-docs-check → 60 PASS / 0 FAIL (cases 1–5: SPEC-0013/1 to SPEC-0013/5), exit 0
+2026-11-29 · scripts/test-casa-init → 77 PASS / 0 FAIL (cases 6–7: SPEC-0013/6 and SPEC-0013/7), exit 0
+2026-11-29 · scripts/test-site → 18 passed, 0 failed (EN/PT parity of STANDARD, CHANGELOG, skills and docs), exit 0
+2026-11-29 · python3 scripts/docs-check → 32 docs · 0 error(s) · 0 warning(s), exit 0
+Runtime: macOS, Python 3.12, BSD sed behind a GNU-style `sed -i` adapter; the full suite also passed in CI on Linux (docs-check workflow).
 ```
