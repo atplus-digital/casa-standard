@@ -11,8 +11,12 @@ Prerequisite: DoD green. Findings from `casa-verify` inform human PR review — 
 Perform all steps in the **same commit**:
 
 1. **Spec:** set `status: implemented`; populate `implemented-by` with real repository paths (code, migrations, tests); fill `## Verification` (`## Verificação`) with the date, exact command, and observed outcome of every DoD line. Where the environment affects the claim, name the runtime exercised and carry any remaining coverage gap into the PR.
-2. **Gotchas** (non-inferable): cross-cutting ones (toolchain, environment, repo-wide rules) → append concisely to `## Gotchas` in `AGENTS.md`. Feature-scoped ones → the matching `docs/context/` chapter listed in the Context map; create the chapter and its map row when none fits. The router has a ~150-line and ~16 KB budget: beyond it, move detailed prose into a context chapter and leave a pointer in the router.
+2. **Gotchas** (confirmed, non-obvious, and likely to recur): cross-cutting ones (toolchain, environment, repo-wide rules) → append concisely to `## Gotchas` in `AGENTS.md`. Feature-scoped ones → the matching `docs/context/` chapter listed in the Context map; create the chapter and its map row when none fits. The router has a ~150-line and ~16 KB budget: beyond it, move detailed prose into a context chapter and leave a pointer in the router.
 3. **Current state** that changed → update the matching `docs/context/` chapter in the Context map: imperative, timeless, pointing to the ADR rather than copying its body.
 4. Run `python3 scripts/docs-check --emit-index` followed by `python3 scripts/docs-check` → 0 errors.
 
 Part of the scope left unfinished? Do not mark `implemented`: with human agreement, either split the Spec (marking the original `deprecated`) or move the deferred slice to `## Out of scope` plus the issue tracker or `docs/BACKLOG.md` (casa-standard:ADR-0012).
+
+## Context after a task without a Spec transition
+
+Use the same destinations for confirmed gotchas and durable changes to current state. In T0, keep any such notes in the applicable `AGENTS.md`. Skip temporary workarounds, guesses, and facts already clear in the code. If the work suggests a lasting convention or canonical command relevant to the task that has yet to be agreed, propose the destination and wording in the handoff. Keep the Spec status unchanged on this path.
