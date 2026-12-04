@@ -13,4 +13,4 @@ Steps 4–5 of the delivery cycle — §9 of [STANDARD](https://github.com/atplu
 4. Run both the Spec's DoD and the router's global DoD until green. Never weaken or swap out a DoD command just to make it pass.
 5. Track notes while working for `casa-close`: confirmed, non-obvious gotchas likely to recur, durable changes to current state, and real paths for `implemented-by`. Capture what failed and what actually worked. Even when a repair leaves the Spec status unchanged, use the context guidance at the end of `casa-close`.
 
-Need to change the observable contract mid-flight? Update the Spec — and confirm with the human — before continuing. Code and Spec never diverge.
+Need to change the observable contract mid-flight? Use `casa-propose` to revise the Spec and get human acceptance before continuing. Code and Spec never diverge.

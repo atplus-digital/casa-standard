@@ -7,6 +7,8 @@ description: Maps CASA context before touching code — the AGENTS.md router, ma
 
 Step 4 of the delivery cycle — §9 of [STANDARD](https://github.com/atplus-digital/casa-standard/blob/main/STANDARD.md) (pinned to the installed toolchain snapshot). Goal: understand **why** before **what**. Do not edit any files during this step.
 
+Start here when the task needs context or an impact assessment. If the request already supplies a proposal to review, an accepted Spec to implement, or an implementation to verify, go directly to `casa-review`, `casa-apply`, or `casa-verify` and check that skill’s prerequisites. Use the §9 table for other starting points.
+
 0. **Pin the base.** Run `git fetch` and compare the checkout with the remote default branch. Map against that branch, and record its commit in the brief. If the fetch fails (offline, no remote), map the local checkout and say in the brief that the base is not pinned. A stale checkout reports shipped work as missing.
 1. Read `AGENTS.md` (router): tier, global DoD, gotchas, and the Context map. If this skill is available in a T0 repo, read the affected code and tests and hand back a short summary with the local DoD. T0 stops there under §3.
 2. Load only the `docs/context/` chapters whose "When to load" trigger matches the task. Chapters hold current state; dated decisions live in ADRs.

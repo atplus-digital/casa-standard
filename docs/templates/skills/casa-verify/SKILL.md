@@ -13,4 +13,4 @@ description: Audits whether an implementation truly satisfies its CASA Spec befo
 4. Close readiness (§5.2): are new gotchas and current-state updates already propagated (or queued for `casa-close`) in `AGENTS.md` and `docs/context/`? If the Spec is already closed, does `implemented-by` list only real paths?
 5. Emit a per-case report: ✅ covered · ⚠️ weak (explain why) · ❌ uncovered — pairing every ⚠️/❌ with the concrete test or DoD command that would close the gap. For a parity claim, report the evidence for each target. A shared component tested in headless Chromium establishes what happened there. If the packaged desktop app was untested, identify the action and result to check there.
 
-Do not mark the Spec `implemented` here — that belongs to `casa-close`.
+When the delivery is ready for closure, use `casa-close` to mark the Spec `implemented` and record the evidence.

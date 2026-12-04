@@ -185,6 +185,19 @@ Every line must run in the environment documented in `AGENTS.md`; success is det
 
 In T1 repositories, `casa-init` distributes this lifecycle as portable Agent Skills (ADR-0017): `casa-explore` (step 4), `casa-propose` (steps 1–3), `casa-review` (independent review of a proposal before acceptance in steps 2–3), `casa-apply` (steps 4–5), `casa-verify` (§7/§5.2 pre-close audit), and `casa-close` (step 6). Skills point back to this specification and toolchain without inventing parallel rules; `casa-review` and `casa-verify` are **assistive, never a gate** — the gate remains `docs-check` + executable DoD, both deterministic, and acceptance remains a human decision (ADR-0021).
 
+Choose the skill that matches the task and the current state of the work.
+
+| What do you need to do? | Use |
+| --- | --- |
+| Investigate the change and find out whether it needs an ADR, a Spec, or just code and tests | `casa-explore` |
+| Draft or revise an ADR or a Spec for human review | `casa-propose` |
+| Review a draft ADR or Spec before human acceptance | `casa-review` |
+| Implement behavior covered by an accepted Spec | `casa-apply` |
+| Check implementation evidence against the Spec | `casa-verify` |
+| Close a fully delivered Spec with a green DoD and record the evidence | `casa-close` |
+
+Start with `casa-explore` when the context or scope is unclear. If the task already names a later stage and its prerequisites are met, start at that stage.
+
 ---
 
 ## 10. Governance, versioning, and adoption
@@ -192,6 +205,8 @@ In T1 repositories, `casa-init` distributes this lifecycle as portable Agent Ski
 The standard's contract is versioned via `casa-version` in the router and chronicled in `CHANGELOG.md`. `casa-standard-ref` records the exact toolchain snapshot copied by `casa-init`; `casa-version` records which normative contract the adopting repository promises to uphold. **That promise belongs to the repository** (ADR-0010): `casa-init` stamps it on initial creation and never modifies it afterward — bumping `casa-version` is a deliberate act performed after reading `CHANGELOG.md` and confirming compliance; `docs-check` warns whenever declaration and toolchain diverge (§8, item 1). Backward-compatible evolutions bump the minor version; breaking changes require an ADR in `casa-standard`, migration guidance in this section, and an explicit transition window for adopters. Maintained by `atplus-digital/maicon`; normative changes arrive via reviewed PRs and update this document, §8, and `scripts/docs-check` in the same PR whenever validator behavior changes.
 
 **Infrastructure arrives via tooling, not manual checklists**: `scripts/casa-init <target>` (from `casa-standard`) installs and updates the validator, templates, router (if missing), `CLAUDE.md` host shim (if missing; ADR-0009), T1 cycle skills (ADR-0017), §3 automated gate, and — for GitHub remotes — scheduled `casa-update-check` (ADR-0016: **out-of-gate** contract drift detection maintained as a single tracker issue) across repositories in any state — empty, greenfield, or legacy. Additive and idempotent: it never touches repository content, and re-running updates the toolchain (`casa-standard-ref` tracks snapshot provenance; `casa-version` tracks the contract). Without cloning: `curl -fsSL https://raw.githubusercontent.com/atplus-digital/casa-standard/main/install.sh | sh -s -- <target>` downloads the archive into a temporary directory and runs `casa-init` (pinnable via `… | CASA_REF=<tag|sha> sh -s -- <target>` — pass `CASA_REF` to `sh`; prefixing `curl` never reaches the installer). **Greenfield** projects finish right here: born green.
+
+For day-to-day work in **T0**, follow the applicable `AGENTS.md` and local DoD. If a delivery skill is missing from a **T1** checkout, consult §9 in the repository’s pinned snapshot. To restore the installed skills, rerun `casa-init` from that snapshot.
 
 **Existing repositories**: `casa-init` lays down the plumbing and `docs-check` reports remaining gaps; **content** migration requires engineering judgment and proceeds incrementally in this order: (1) **clean the tree** — remove sync duplicates first, the cheapest gate with the highest signal; (2) fill in the `AGENTS.md` router (T0 stops here); (3) confirm tier; (4) extract timeless current state into `docs/context/` chapters (e.g., moving shared spec conventions into `CONVENTIONS.md`); (5) add minimal frontmatter to legacy docs as they are touched — migrating statuses according to **verified reality** (a Spec becomes `implemented` only if its behavior is live in production), moving stray templates into `docs/templates/`, registering or removing non-standard fields (§6), and adding `CURRENT TRUTH` callouts to previously amended ADRs without rewriting history; (6) use `docs-check --warn-only` during the adoption window — dropping the flag as soon as the repo passes cleanly so the already-installed CI or hook gate takes full effect.
 

@@ -185,6 +185,19 @@ Cada linha é executável no ambiente descrito no router; sucesso é exit code o
 
 Em repo T1, o `casa-init` instala o ciclo como skills do agente (ADR-0017): `casa-explore` (passo 4), `casa-propose` (1–3), `casa-review` (revisão independente da proposta antes do aceite, nos passos 2–3), `casa-apply` (4–5), `casa-verify` (revisão do §7/§5.2 antes do fechamento) e `casa-close` (6). As skills apontam para este documento e para a toolchain, sem regra própria; `casa-review` e `casa-verify` são **assistivos, nunca gate** — o gate segue sendo `docs-check` + DoD, determinísticos, e o aceite segue sendo decisão humana (ADR-0021).
 
+Escolha a skill de acordo com a tarefa e a etapa em que o trabalho está.
+
+| O que você precisa fazer? | Use |
+| --- | --- |
+| Investigar a mudança e descobrir se ela pede ADR, Spec ou só código e testes | `casa-explore` |
+| Redigir ou revisar o texto de uma ADR ou Spec para avaliação humana | `casa-propose` |
+| Avaliar uma proposta de ADR ou Spec antes do aceite humano | `casa-review` |
+| Implementar comportamento coberto por uma Spec aceita | `casa-apply` |
+| Conferir as evidências da implementação em relação à Spec | `casa-verify` |
+| Fechar uma Spec totalmente entregue, com DoD verde, e registrar as evidências | `casa-close` |
+
+Comece por `casa-explore` quando o contexto ou o escopo estiverem indefinidos. Se a tarefa já indicar uma etapa posterior e os pré-requisitos dela estiverem atendidos, comece por essa etapa.
+
 ---
 
 ## 10. Governança, versão e adoção
@@ -202,6 +215,8 @@ mudança no padrão é PR com conversa e, quando altera comportamento do `docs-c
 esta seção, a §8 e a implementação no mesmo PR.
 
 **A infraestrutura entra por ferramenta, não por checklist**: `scripts/casa-init <destino>` (do repo `casa-standard`) instala e atualiza validador, templates, router (se ausente), a ponte `CLAUDE.md` (se ausente; ADR-0009), as skills do ciclo em T1 (ADR-0017), o gate do §3 e — em remote GitHub — o `casa-update-check` agendado (ADR-0016: detecção de contrato desatualizado **fora do gate**, com aviso mantido como issue no tracker) em qualquer estado de repo — vazio, novo, legado, com docs ADR/SDD pré-existentes. Aditivo e idempotente: nunca toca conteúdo do repo, e rodar de novo atualiza a toolchain (`casa-standard-ref` diz de qual snapshot ela veio; `casa-version` diz o contrato). Sem clonar: `curl -fsSL https://raw.githubusercontent.com/atplus-digital/casa-standard/main/install.sh | sh -s -- <destino>` baixa o repo num temporário e roda o mesmo `casa-init` (pinável com `… | CASA_REF=<tag|sha> sh -s -- <destino>` — a variável é do `sh`; prefixada ao `curl`, não chega ao instalador). Projeto **novo** termina aqui: nasce verde.
+
+Para o trabalho cotidiano em **T0**, siga o `AGENTS.md` aplicável e o DoD local. Se faltar uma skill do ciclo em **T1**, consulte o §9 na versão fixada pelo repositório. Para restaurar as skills instaladas, rode o `casa-init` dessa mesma versão.
 
 Repo **existente**: o `casa-init` instala a base e o `docs-check` relata o que falta; a migração de **conteúdo** exige julgamento e segue incremental, nesta ordem: (1) **limpar a árvore** — os duplicados saem antes de qualquer outra coisa, é o gate mais barato e de maior efeito; (2) preencher o `AGENTS.md` router (pode parar aqui em T0); (3) declarar o tier; (4) extrair capítulos de contexto do que hoje está espalhado (convenções do README de specs → `CONVENTIONS.md`); (5) frontmatter mínimo nos docs existentes — doc tocado, doc migrado; status legado migra pelo estado **real verificado** (spec só vira `implemented` se a implementação está no ar), nunca por rename mecânico; template antigo em pasta de docs vai para `docs/templates/`; referência a conceito fora do padrão ou vira campo registrado (ADR do repo, §6) ou é removida; ADRs já emendados inline ganham `CURRENT TRUTH` / `VERDADE ATUAL` apontando para a verdade, sem reescrever histórico; (6) `docs-check --warn-only` enquanto o repo ainda não passa limpo — assim que passar sem a flag, o gate vale imediatamente (o gate em si — CI ou hook — o `casa-init` já instalou).
 
